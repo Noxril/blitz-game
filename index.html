@@ -1,12 +1,390 @@
-<!doctype html><html lang="hy"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ԲԼԻՑ 5</title><style>*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(at 10% 0%,#43238a,transparent 55%),radial-gradient(at 100% 80%,#144b77,transparent 60%),#101126;font:16px system-ui;min-height:100vh}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;color:#d7c7ff}h1{font-size:clamp(40px,8vw,80px);margin:12px 0}h2{margin-top:0}section{background:#171a35df;border:1px solid #ffffff24;border-radius:24px;padding:24px;margin:20px 0}button,input,select{font:inherit;color:white;border:1px solid #ffffff22;background:#292b50;border-radius:12px;padding:12px}button{cursor:pointer;background:#6544d8;font-weight:700}button:hover{filter:brightness(1.2)}button:disabled{opacity:.22;cursor:default}input{max-width:100%}label{display:block;margin:8px 0}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.player{padding:12px;background:#25294c;border-radius:16px;display:flex;align-items:center;gap:10px}.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#6b50d8;display:grid;place-items:center;font-weight:bold}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;text-align:center}.board button{min-height:72px;font-size:clamp(16px,3vw,28px);background:linear-gradient(135deg,#315dd5,#7047d9)}.gold .board button{background:linear-gradient(135deg,#a64d99,#6940c5);color:#ffe6a0}.tag{font-size:11px;display:block;color:#ffe6a0}.muted{color:#b9bddb}.negative{color:#ff819b}.positive{color:#91f4cc}#question{text-align:center}#media img,#media video{max-width:100%;max-height:330px;border-radius:16px}#media{margin:15px}#prompt{font-size:clamp(22px,4vw,38px)}[hidden]{display:none!important}@media(max-width:600px){main{padding:10px}section{padding:14px}.board{gap:5px}.board button{padding:6px;min-height:55px}.tag{font-size:9px}}
-main{max-width:none;width:100%;padding:clamp(12px,2vw,40px)}body{font-size:clamp(16px,1.25vw,28px)}header{gap:12px;flex-wrap:wrap}section{padding:clamp(14px,2vw,36px)}button{min-height:48px;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #ffdf81;outline-offset:3px}#setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-bottom:20px}#setup .player{display:grid;grid-template-columns:52px minmax(0,1fr) 48px;gap:10px}#setup .player input[type=file]{grid-column:2;grid-row:2;width:100%;font-size:14px}#setup .player input:not([type=file]){width:100%;min-width:0}#setup .player button{grid-column:3;grid-row:1/3;background:#8c365c}#scores .player{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.board{gap:clamp(6px,1vw,20px)}.board button{min-height:clamp(72px,12vh,180px);font-size:clamp(20px,3vw,56px)}.board>b{font-size:clamp(14px,1.5vw,32px);overflow-wrap:anywhere;align-self:center}.tag{font-size:clamp(11px,1vw,22px)}#prompt{font-size:clamp(25px,4vw,76px)}#timer{font-size:clamp(24px,4vw,64px);font-weight:bold;color:#ffdf81}#question{min-height:70vh}#result{font-size:clamp(20px,2.5vw,48px);margin:20px 0}#media img,#media video{max-height:45vh}#buzzers button{flex:1 1 130px;min-height:64px}#answerbox input{width:min(100%,600px)}#ranking{display:grid;gap:12px;margin-bottom:20px}#start{background:#147d68}#add{background:#315dd5}#status{color:#ffdf81} @media(max-width:650px){.board{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.board>b{font-size:10px;line-height:1.3}.board button{font-size:16px;min-height:64px;padding:3px}.tag{font-size:9px;overflow-wrap:anywhere}#scores .player{flex:1 1 120px}#scores .avatar{width:34px;height:34px}#answerbox button{margin-top:8px}#home .row>button{flex:1}#prompt{font-size:25px}} @media(min-width:1600px){#game{min-height:85vh}}
-</style><main><header><b>⚡ ԲԼԻՑ / 05</b><button id="fullscreen">⛶ Ամբողջ էկրան</button><button id="restart">Նոր խաղ</button></header><section id="home"><h1>Խաղի երեկո</h1><p class="muted">Երկու փուլ · 50 պատրաստի հարց · մինչև 20 խաղացող</p><h2>Մասնակիցներ</h2><p id="status" aria-live="polite"></p><div id="setup"></div><div class="row"><button id="add">+ Ավելացնել խաղացող</button><button id="start">Սկսել խաղը</button></div><hr><h3>Կինոյի լրացուցիչ նյութեր</h3><p class="muted">Ըստ ցանկության՝ ընտրեք մինչև հինգ նկար կամ տեսանյութ յուրաքանչյուր փուլի համար՝ ըստ միավորների աճման։ Առանց նյութերի կցուցադրվեն պատրաստի հարցերը։ Օգտագործեք միայն թույլատրված նյութեր։</p><label>Փուլ 1 <input id="film0" type="file" accept="image/*,video/*" multiple></label><label>Փուլ 2 <input id="film1" type="file" accept="image/*,video/*" multiple></label></section><section id="game" hidden><div class="row"><h2 id="level"></h2><span id="progress" class="muted"></span></div><div id="scores" class="row"></div><p id="turn"></p><div id="board" class="board"></div><p id="rules" class="muted"></p><button id="next" hidden>Հաջորդ փուլ</button></section><section id="question" hidden><div id="type" class="muted"></div><h2 id="prompt"></h2><div id="media"></div><p id="timer"></p><div id="buzzers" class="row" style="justify-content:center"></div><div id="answerbox" hidden><p id="who"></p><input id="answer" placeholder="Պատասխան" autocomplete="off"><button id="submit">Պատասխանել</button><button id="correct">Ճիշտ է (վարող)</button><button id="wrong">Սխալ է</button></div><div id="result"></div><div class="row" style="justify-content:center"><button id="speak">🔊 Հնչեցնել</button><button id="skip">Բաց թողնել / ցույց տալ պատասխանը</button><button id="back" hidden>Վերադառնալ խաղադաշտ</button></div></section><section id="end" hidden><h1>Ավարտ։</h1><div id="ranking"></div><button onclick="location.reload()">Նոր խաղ</button></section></main><script>
-const $=id=>document.getElementById(id);const cats=['🎬 Կինո և սերիալներ','🧩 Տրամաբանություն','🌍 Աշխարհ','🇦🇲 Հայաստան','🎵 Երաժշտություն'];const values=[[100,200,300,400,500],[400,600,800,1000,1200]];
-const data=[[[["Ո՞ր ֆիլմում է Ջեքը հանդիպում Ռոուզին նավի վրա։", "Տիտանիկ|Titanic"], ["Ո՞ր ֆիլմում է Քևինը մնում տանը մենակ։", "Տանը մենակ|Home Alone"], ["Ո՞ր ֆիլմի հերոսն է Շրեկը։", "Շրեկ|Shrek"], ["Ո՞ր ֆիլմում է Նեոն բացահայտում վիրտուալ աշխարհը։", "Մատրիցա|Matrix"], ["Ո՞ր ֆիլմում են հերոսները այցելում դինոզավրերի այգի։", "Յուրայի շրջանի այգի|Jurassic Park"]], [["Երկու հայր և երկու որդի կերան երեք խնձոր՝ յուրաքանչյուրը մեկական։ Քանի՞ մարդ կար։", "3|երեք"], ["Վազքի ժամանակ անցար երկրորդ տեղում գտնվողին։ Ո՞ր տեղում ես։", "2|երկրորդ"], ["Հինգ քույր ունեն մեկ ընդհանուր եղբայր։ Քանի՞ երեխա կա ընտանիքում։", "6|վեց"], ["Եթե երեք կատու երեք րոպեում բռնում են երեք մուկ, քանի՞ րոպեում վեց կատու կբռնեն վեց մուկ նույն արագությամբ։", "3|երեք"], ["Ժամացույցը վեց հարված է տալիս հինգ վայրկյանում։ Քանի՞ վայրկյան է պետք տասներկու հարվածի համար։", "11|տասնմեկ"]], [["Ո՞րն է աշխարհի ամենամեծ օվկիանոսը։", "Խաղաղ օվկիանոս|Խաղաղ"], ["Ո՞ր երկրում է Էյֆելյան աշտարակը։", "Ֆրանսիա"], ["Ո՞ր կենդանին է ամենաարագը ցամաքում։", "Հեպարդ|Գեպարդ"], ["Ո՞ր մոլորակն ունի ամենակարճ տարին։", "Մերկուրի|Փայլածու"], ["Ո՞ր երկիրն է աշխարհում ամենափոքրը տարածքով։", "Վատիկան"]], [["Ո՞րն է Հայաստանի ամենամեծ լիճը։", "Սևան|Սեւան"], ["Ո՞ր քաղաքն է հայտնի որպես Հայաստանի մշակութային մայրաքաղաք։", "Գյումրի"], ["Ո՞վ է ստեղծել հայոց այբուբենը։", "Մեսրոպ Մաշտոց|Մաշտոց"], ["Ո՞ր մարզում է Տաթևի վանքը։", "Սյունիք"], ["Ո՞րն է Հայաստանի ամենաբարձր լեռը։", "Արագած"]], [["Ո՞ր երգիչն էր Queen խմբի գլխավոր մենակատարը։", "Ֆրեդի Մերկուրի|Freddie Mercury"], ["Ո՞ր հայ կոմպոզիտորն է գրել «Սուսերով պարը»։", "Արամ Խաչատրյան|Խաչատրյան"], ["Ո՞ր գործիքն ունի սովորաբար 88 ստեղն։", "Դաշնամուր"], ["Ո՞ր երգչին անվանում էին փոփ երաժշտության արքա։", "Մայքլ Ջեքսոն|Michael Jackson"], ["Ո՞ր երկրից է ABBA խումբը։", "Շվեդիա"]]], [[["Ո՞ր ֆիլմում է գլխավոր հերոսը երազների մեջ ներթափանցում։", "Սկիզբ|Inception"], ["Ո՞ր սերիալում է քիմիայի ուսուցիչ Ուոլթեր Ուայթը գլխավոր հերոսը։", "Breaking Bad|Բրեյքինգ Բեդ"], ["Ո՞ր ֆիլմում է հերոսը Մարսի վրա կարտոֆիլ աճեցնում։", "Մարսեցին|The Martian"], ["Ո՞ր հայկական ֆիլմի գլխավոր հերոսը Ֆրունզիկ Մկրտչյանի մարմնավորած Ռուբիկն է՝ վրացի օդաչուի ընկերակիցը։", "Միմինո"], ["Ո՞ր ֆիլմում է գլխավոր հերոսը ժամանակի տարբեր ընթացք ունեցող մոլորակներ այցելում՝ մարդկությանը փրկելու նպատակով։", "Ինտերսթելար|Interstellar"]], [["Աղյուսը կշռում է մեկ կիլոգրամ և կես աղյուս։ Քանի՞ կիլոգրամ է ամբողջ աղյուսը։", "2|երկու"], ["Լճում ջրաշուշանների տարածքը ամեն օր կրկնապատկվում է։ Եթե լիճը ծածկվում է 48-րդ օրը, ե՞րբ է ծածկված կեսը։", "47|47-րդ օրը"], ["Տասը մարդ միմյանց հետ մեկական անգամ ձեռք են սեղմում։ Քանի՞ ձեռքսեղմում կլինի։", "45"], ["Երեք թվերի գումարը և արտադրյալը հավասար են 6-ի։ Որո՞նք են այդ դրական ամբողջ թվերը։", "1 2 3|1,2,3"], ["Ունես 8 միանման գնդակ, որոնցից մեկը ծանր է։ Նժարավոր կշեռքով նվազագույնը քանի՞ կշռումով կարելի է հաստատ գտնել այն։", "2|երկու"]], [["Ո՞ր քաղաքն է գտնվում երկու աշխարհամասերում՝ Եվրոպայում և Ասիայում։", "Ստամբուլ"], ["Ո՞րն է Կանադայի մայրաքաղաքը։", "Օտտավա"], ["Ո՞ր տարրն ունի Au քիմիական նշանը։", "Ոսկի"], ["Ո՞ր երկիրն ունի Կիոտո քաղաքը։", "Ճապոնիա"], ["Ո՞րն է Արեգակնային համակարգի ամենամեծ արբանյակը։", "Գանիմեդ"]], [["Ո՞ր մարզում է Նորավանքը։", "Վայոց ձոր"], ["Ո՞վ է գրել «Անուշ» պոեմը։", "Հովհաննես Թումանյան|Թումանյան"], ["Ո՞ր քաղաքում է գտնվում Մայր Աթոռ Սուրբ Էջմիածինը։", "Վաղարշապատ|Էջմիածին"], ["Ո՞ր թվականին է հիմնադրվել Էրեբունի ամրոցը՝ մեր թվարկությունից առաջ։", "782"], ["Ո՞ր հայ ճարտարապետն է կազմել Երևանի գլխավոր հատակագիծը 1924 թվականին։", "Ալեքսանդր Թամանյան|Թամանյան"]], [["Ո՞ր խմբի անդամն էր Ջոն Լենոնը։", "The Beatles|Բիթլզ"], ["Ո՞վ է գրել «Անուշ» օպերան։", "Արմեն Տիգրանյան|Տիգրանյան"], ["Ո՞ր հայազգի երգիչն է հայտնի La Bohème երգով։", "Շառլ Ազնավուր|Ազնավուր"], ["Ո՞ր կոմպոզիտորն է գրել «Տարվա եղանակները» ջութակի կոնցերտների շարքը։", "Անտոնիո Վիվալդի|Վիվալդի"], ["Ո՞ր երաժշտական գործիքն է հայտնի նաև որպես ծիրանափող։", "Դուդուկ"]]]];
-let players=[],level=0,used=new Set(),current=null,active=-1,turn=0,clock,media=[[],[]],locked=false;function el(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}function add(){if($('setup').children.length>=20)return;let r=el('div',undefined,'row player'),name=el('input'),file=el('input'),preview=el('div','?', 'avatar'),remove=el('button','×');name.placeholder='Անուն';name.value='Խաղացող '+($('setup').children.length+1);file.type='file';file.accept='image/*';file.onchange=()=>{if(r.dataset.photo)URL.revokeObjectURL(r.dataset.photo);r.dataset.photo=file.files[0]?URL.createObjectURL(file.files[0]):'';preview.replaceChildren();if(r.dataset.photo){let im=el('img',undefined,'avatar');im.src=r.dataset.photo;preview.append(im)}else preview.textContent='?'};remove.onclick=()=>{if(r.dataset.photo)URL.revokeObjectURL(r.dataset.photo);r.remove();updateSetup()};r.append(preview,name,file,remove);$('setup').append(r);updateSetup()}function updateSetup(){let n=$('setup').children.length;$('status').textContent=n+' / 20 խաղացող';$('add').disabled=n>=20;$('start').disabled=n===0} $('add').onclick=add;add();add();$('start').onclick=()=>{players=[...$('setup').children].map(r=>({name:r.querySelector('input').value.trim(),photo:r.dataset.photo,score:0})).filter(p=>p.name);if(!players.length)return alert('Ավելացրեք խաղացող');media=[...['film0','film1'].map(id=>[...$(id).files].slice(0,5).map(f=>({url:URL.createObjectURL(f),video:f.type.startsWith('video/')})))];$('home').hidden=true;$('game').hidden=false;render()};function card(p){let d=el('div',undefined,'player'),a=el(p.photo?'img':'div',p.photo?undefined:p.name[0],'avatar');if(p.photo)a.src=p.photo;let s=el('b',String(p.score),p.score<0?'negative':'positive');d.append(a,el('span',p.name),s);return d}function special(c,r){if(c===0)return 'Գուշակիր ֆիլմը';if(c===1&&r===4)return level?'Կրկնակի միավորներ':'Անակնկալ հարց';if(c===2&&r===3)return level?'Աճուրդ':'Բլից';if(c===3&&r===4)return level?'Ռիսկ':'Բլից';return ''}function render(){document.body.classList.toggle('gold',level===1);$('level').textContent=level?'02 / Մեծ խաղ':'01 / Նախավարժանք';$('progress').textContent=used.size+' / 25';$('scores').replaceChildren(...players.map(card));$('turn').textContent='Ընտրում է՝ '+players[turn].name;$('board').replaceChildren(...cats.map(c=>el('b',c)));for(let r=0;r<5;r++)for(let c=0;c<5;c++){let b=el('button',String(values[level][r]));let t=special(c,r);if(t)b.append(el('span',t,'tag'));b.disabled=used.has(c+':'+r);b.onclick=()=>openQ(c,r);$('board').append(b)}$('rules').textContent=level?'Հատուկ հարցեր՝ կրկնակի միավորներ, աճուրդ, ռիսկ և կինո։':'Հատուկ հարցեր՝ բլից (10 վայրկյան), անակնկալ (+100 ճիշտ պատասխանի համար) և կինո։';$('next').hidden=used.size!==25;$('next').textContent=level?'Ցույց տալ հաղթողներին':'Անցնել երկրորդ փուլ'}
-function openQ(c,r){let [q,a]=data[level][c][r],type=special(c,r),cost=values[level][r];current={q,a,type,c,r,cost};if(type==='Կրկնակի միավորներ')current.cost*=2;if(type==='Ռիսկ')current.cost*=2;if(type==='Աճուրդ'){let n=Number(prompt('Խաղադրույք՝ 100-ից 1200',String(cost)));if(Number.isFinite(n)&&n>=100&&n<=1200)current.cost=Math.round(n)}active=-1;locked=false;$('game').hidden=true;$('question').hidden=false;$('type').textContent=(type||cats[c])+' · '+current.cost+' միավոր';$('prompt').textContent=c===0&&media[level][r]?'Գուշակեք ֆիլմը հատվածով':q;$('media').replaceChildren();if(c===0&&media[level][r]){let m=media[level][r],e=el(m.video?'video':'img');e.src=m.url;if(m.video)e.controls=true;$('media').append(e)}$('result').textContent='';$('answerbox').hidden=true;$('back').hidden=true;$('skip').hidden=false;$('buzzers').replaceChildren(...players.map((p,i)=>{let b=el('button','⚡ '+p.name);b.onclick=()=>buzz(i);return b}));let remaining=type==='Բլից'?10:30;$('timer').textContent=remaining+' վրկ.';clearInterval(clock);clock=setInterval(()=>{remaining--;$('timer').textContent=remaining+' վրկ.';if(remaining<=0)finish(active>=0?false:null)},1000)}function buzz(i){if(locked||active!==-1)return;active=i;for(let b of $('buzzers').children)b.disabled=true;$('who').textContent='Պատասխանում է՝ '+players[i].name;$('answerbox').hidden=false;$('answer').value='';$('answer').focus()}function norm(s){return s.toLowerCase().trim().replace(/[^\p{L}\p{N}]/gu,'')}function finish(ok){if(locked)return;locked=true;clearInterval(clock);if(active>=0&&ok!==null){players[active].score+=ok?current.cost+(current.type==='Անակնկալ հարց'?100:0):-current.cost;if(ok)turn=active}$('result').textContent=(ok===true?'Ճիշտ է։ ':ok===false?'Սխալ է։ ':'')+'Պատասխան՝ '+current.a.split('|')[0];$('answerbox').hidden=true;$('buzzers').replaceChildren();$('skip').hidden=true;$('back').hidden=false;used.add(current.c+':'+current.r)}$('submit').onclick=()=>{if(active<0||locked||!$('answer').value.trim())return;finish(current.a.split('|').some(a=>norm(a)===norm($('answer').value)))};$('answer').onkeydown=e=>{if(e.key==='Enter')$('submit').click()};$('correct').onclick=()=>finish(true);$('wrong').onclick=()=>finish(false);$('skip').onclick=()=>finish(null);$('back').onclick=()=>{$('question').hidden=true;$('media').replaceChildren();$('game').hidden=false;render()};$('speak').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($('prompt').textContent);u.lang='hy-AM';speechSynthesis.speak(u)}};$('next').onclick=()=>{if(level===0){level=1;used.clear();render()}else{$('game').hidden=true;$('end').hidden=false;$('ranking').replaceChildren(...[...players].sort((a,b)=>b.score-a.score).map(card))}};
-
-$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert('Օգտագործեք դիտարկիչի ամբողջ էկրանի ռեժիմը։')}}catch(e){alert('Ամբողջ էկրանի ռեժիմը հասանելի չէ այս դիտարկիչում։')}};
-$('restart').onclick=()=>{if(confirm('Սկսե՞լ նոր խաղ։'))location.reload()};
-document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Փակել ամբողջ էկրանը':'⛶ Ամբողջ էկրան'});
-</script></html>
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100f1b"><meta name="referrer" content="no-referrer">
+<title>ԲԼԻՑ · Խաղի երեկո</title>
+<style>
+:root{color-scheme:dark;--bg:#10101b;--paper:#1c1c30;--text:#f9f8ff;--muted:#bdbbd2;--line:#ffffff1c;--a:#d9fa51;--purple:#b59bff;--error:#ff92a1;--max:1600px;font:16px/1.5 'Noto Sans Armenian','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 15% 25%,#31235780,transparent 54%),radial-gradient(ellipse at 92% 90%,#30245640,transparent 52%),var(--bg);min-height:100vh;min-height:100svh}
+[hidden]{display:none!important}button,input{font:inherit;min-width:0;color:inherit}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:1px solid var(--line);background:#ffffff09;border-radius:14px;padding:.78em 1.14em;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.54em;font-weight:650;line-height:1.25;transition:background .15s,border .15s,transform .13s,box-shadow .16s}button:disabled{cursor:default;opacity:.46}button:not(:disabled):active{transform:translateY(2px)}button:not(:disabled):hover{border-color:#ffffff66;background-color:#ffffff15}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:4px}
+input{background:#10101e;border:1px solid #414058;padding:0 16px;border-radius:13px;width:100%;height:56px;font-size:max(16px,1.03rem);outline:0}input:focus-visible{border-color:#b19cff;outline:3px solid #956dff30;outline-offset:0}input::placeholder{color:#8a899e}a{color:var(--a);text-decoration:none}h1,h2,h3,p{margin:0}h1,h2,h3,b,strong,button{letter-spacing:-.02em}h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(2rem,3vw,3.1rem);font-weight:850}h2{font-size:1.42rem}p,.muted{color:var(--muted)}.small,small{font-size:.9rem}.wrap{width:min(92%,var(--max));margin:auto;padding:0 0 max(24px,env(safe-area-inset-bottom))}.flex,.between,header,.brand,.tray,.center{display:flex;align-items:center;gap:12px}.between,header{justify-content:space-between}.flex,.tray{flex-wrap:wrap}.tray{gap:8px;justify-content:flex-end}.center{justify-content:center;text-align:center}.stack{display:grid;gap:18px}.full{width:100%}.right{margin-left:auto}.txt{overflow-wrap:anywhere;min-width:0}.ico{width:1.24em;height:1.24em;flex-shrink:0;display:inline-block;vertical-align:middle;overflow:visible}header{min-height:clamp(76px,10vh,118px);border-bottom:1px solid var(--line)}.brand{font-size:1.78rem;line-height:1;font-weight:1000;gap:6px;letter-spacing:-.065em}.brand strong{transform:skew(-8deg);font-weight:1000}.brand svg{width:1.18em;height:1.42em;color:var(--a)}.role{color:var(--muted);font-size:.88rem;font-weight:500;border-left:1px solid #fff3;padding:5px 0 5px 16px;margin-left:12px;letter-spacing:0}.icon{aspect-ratio:1;width:46px;padding:0;flex-shrink:0}.link{background:none;border:none;color:var(--muted);padding:8px;min-height:42px;font-size:.94rem}.primary,.primary:not(:disabled):hover{background:var(--a);color:#1d2408;border:0;font-weight:800}.primary:not(:disabled):hover{background:#e8ff87;box-shadow:0 0 24px #daff5624}.primary.big{width:100%;min-height:60px;font-size:1.14rem}.primary:disabled{opacity:.59}.purple{background:#7753e0;color:white}.card{border-radius:28px;border:1px solid #ffffff20;background:linear-gradient(142deg,#25243c,#191928 94%);box-shadow:0 24px 96px #0002;min-width:0;padding:clamp(22px,2.6vw,44px)}.pill{border:1px solid var(--line);background:#ffffff09;border-radius:99px;display:inline-flex;align-items:center;padding:7px 14px;gap:.6em;font-size:.9rem;font-weight:bold;white-space:nowrap}.dot{width:9px;height:9px;background:var(--a);border-radius:50%;box-shadow:0 0 15px #d9fa51a0;flex:0 0 9px}.lime{color:var(--a)}.dim{color:var(--muted)}
+main{margin-top:clamp(22px,4vh,54px)}.entry{min-height:73vh;min-height:73svh;display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:clamp(32px,5vw,88px);max-width:1240px;margin:auto}.entry .card{padding:clamp(24px,3.2vw,52px)}.intro{position:relative;text-align:center;padding:10px 0 22px}.intro h1{font-size:clamp(2rem,3.65vw,3.85rem);line-height:1.16;letter-spacing:-.05em}.intro p{margin:18px auto 0;max-width:29em;font-size:1.05rem}.illustration{width:100%;max-width:min(620px,72vh);display:block;margin:0 auto 2px;overflow:visible}.heroTitle{font-size:clamp(1.75rem,2.35vw,2.6rem);letter-spacing:-.045em}.fields{display:grid;grid-template-columns:.85fr 1.4fr;gap:14px}.field,.legend{display:block;font-weight:650;font-size:.94rem;color:#e7e6f7}.field input{display:block;margin-top:8px;letter-spacing:0;font-weight:500}.field .pin{letter-spacing:.12em;font-weight:750;font-size:1.24rem}.form{display:grid;gap:24px}.form .muted{font-size:.94rem;margin:8px 0 0}.portrait{flex-shrink:0;width:var(--sz,52px);height:var(--sz,52px);border-radius:50%;overflow:hidden;display:inline-grid;place-items:center;background:var(--c,#5f5f88);isolation:isolate}.portrait img,.portrait svg{display:block;width:100%;height:100%;object-fit:cover}.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 15px;margin-top:14px}.choice,.photo{padding:0;aspect-ratio:1;min-height:0;border-radius:50%;width:100%;align-self:center;justify-self:center;position:relative;border:0}.choice:hover{transform:translateY(-3px)}.choice .portrait,.photo .portrait{width:100%;height:100%}.choice.on,.photo.on{outline:3px solid var(--a);outline-offset:3px}.choice.on:after,.photo.on:after{position:absolute;right:-3%;bottom:-3%;width:31%;background:var(--a);color:#10101c;border-radius:50%;content:'✓';font-size:1rem;font-weight:900;display:grid;place-items:center;aspect-ratio:1;box-shadow:0 0 0 2px #22223d}.photo{border:2px dashed #9881e0;background:#a681f71c;color:#c8baff;font-size:1.5rem}.uploadTxt{padding:0;min-height:32px;font-size:.88rem;color:#c7b7ff;border:none;background:none;font-weight:600}.uploadTxt:hover{text-decoration:underline}.entryNote{font-size:.88rem;text-align:center;min-height:1em}.note,.alert{position:fixed;z-index:20;left:50%;transform:translateX(-50%);padding:14px 21px;background:#eeeafd;color:#171525;font-weight:bold;border-radius:15px;width:max-content;max-width:94vw;text-align:center;box-shadow:0 12px 42px #0005}.note{bottom:26px}.alert{top:12px;background:#ffd073}.frame{min-height:68vh;display:grid;place-items:center}.frame .card{max-width:560px;width:100%}.sub{margin:10px 0 20px}.splash{margin-top:22vh}.room{display:grid;grid-template-columns:minmax(320px, .84fr) 1.33fr;gap:clamp(20px,2.1vw,40px);align-items:stretch}.inv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 0,#573d9c55,transparent 70%),#201e37}.inv h2{font-size:clamp(1.52rem,2.12vw,2.45rem)}.qr{width:clamp(185px,18vw,350px);max-width:90%;background:white;padding:9px;border-radius:20px;box-shadow:0 6px 50px #0c021b44}.qr img{display:block;width:100%;image-rendering:pixelated;height:auto}.number{font-size:clamp(2.6rem,4.3vw,5.2rem);line-height:1.14;color:var(--a);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.12em;text-indent:.12em}.joinNote{max-width:24em}.lobby{display:flex;flex-direction:column;gap:22px}.lobby>h1{font-size:2rem}.empty{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;flex:1;padding:32px 10px}.empty .rowpic{display:flex;padding:6px 0 15px}.rowpic .portrait{--sz:82px;border:4px solid #222238;margin:0 -7px;transform:rotate(-10deg)}.rowpic .portrait:nth-child(2){transform:translateY(-12px);z-index:2}.rowpic .portrait:last-child{transform:rotate(11deg)}.lobbyBottom{margin-top:auto;display:grid;gap:12px}.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.member{border:1px solid var(--line);border-radius:18px;background:#ffffff08;display:flex;gap:12px;align-items:center;text-align:left;padding:13px;min-width:0;color:var(--text);width:100%;line-height:1.28;min-height:72px;font-size:1.03rem}.member b,.member span{overflow-wrap:anywhere}.member .score{font-weight:900;font-variant-numeric:tabular-nums;color:var(--a);font-size:1.2em}.score.neg,.neg{color:var(--error)}.member .badge{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.84rem;text-transform:uppercase}.name{flex:1;min-width:0}.member p{color:var(--muted);margin:4px 0 0;font-size:.92rem}.member.lit,.member.lit:hover{background:var(--a);border-color:#f2ffbd;color:#171b0a;box-shadow:0 0 0 3px #dbff5728,0 8px 35px #d9ff4b3d;animation:pop .35s ease-out}.lit .score,.lit p{color:#1e2911}.retired{opacity:.48}.roster{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));margin:22px 0}.roster .member{padding:9px 14px;min-height:66px}.roster .portrait{--sz:44px}.team.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.team.large .member{font-size:1.2rem;--sz:64px}.control{border-radius:12px;font-size:.96rem}.control.danger,.danger{color:#ffa5ae}.chip{border-radius:12px;font-size:1rem;letter-spacing:.07em;font-weight:bold;color:var(--a);background:#dcff5b0d}.space{margin-top:22px}.board{display:grid;gap:clamp(8px,1.15vh,18px)}.category{display:grid;grid-template-columns:minmax(215px,1.75fr) repeat(5,minmax(0,1fr));gap:clamp(7px,.86vw,15px);--tint:#ad95ff;--dark:#3d2b69}.topic{display:flex;align-items:center;gap:.7em;font-weight:800;color:var(--tint);font-size:clamp(1rem,1.4vw,1.55rem);line-height:1.24;overflow-wrap:anywhere}.topic .ico{width:1.48em;height:1.48em}.tile{padding:.26em .1em;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.12em;background:linear-gradient(145deg,var(--dark),#1d1d32 160%);border:1px solid #fff2;color:white;min-height:clamp(68px,10.8vh,145px);font-size:clamp(1.45rem,2.36vw,2.85rem);font-weight:850;border-radius:16px;line-height:1.1;font-variant-numeric:tabular-nums}.tile:not(:disabled):hover{transform:translateY(-2px);border-color:var(--tint);box-shadow:0 0 0 1px var(--tint)}.tile:disabled{background:#ffffff08;color:#b6b3cb;opacity:.44}.tile small{font-size:.79rem;color:var(--tint);line-height:1.25}.tv .tile:disabled:not(.used){opacity:1;color:white;background:linear-gradient(145deg,var(--dark),#1d1d32 160%)}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.bar h1{font-size:clamp(1.55rem,2.25vw,2.5rem)}.points{font-size:1.1rem;font-weight:800}.q{display:grid;gap:20px}.qpaper{padding:clamp(24px,3.5vw,68px);border:1px solid #ffffff20;border-radius:26px;text-align:center;background:radial-gradient(ellipse at 50% -40%,var(--dark),transparent 95%),#1c1c31}.qpaper h1{font-size:clamp(1.75rem,3.1vw,4.25rem);line-height:1.32;max-width:32em;margin:auto}.qpaper .topic{justify-content:center;margin-bottom:1.1em}.secret{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;border:1px solid #b59bff40;background:#ab8dff13;padding:14px 20px;border-radius:16px}.secret strong{font-size:1.3rem;overflow-wrap:anywhere}.verdict{display:grid;grid-template-columns:1fr 1fr;gap:16px}.verdict button{min-height:clamp(64px,9vh,100px);font-size:clamp(1.2rem,1.6vw,2rem);font-weight:850}.verdict .good{background:#52e8b2;color:#05291d}.verdict .bad{background:#ff708d;color:#380815}.verdict button:not(:disabled):hover{filter:brightness(1.08)}.winner{display:flex;gap:12px;align-items:center;color:var(--a);font-size:clamp(1.15rem,1.62vw,2rem);overflow-wrap:anywhere}.summary{padding:12px 18px;background:#ffffff09;border-radius:14px;margin-top:10px}.panel{max-width:900px;margin:0 auto}.place{font-weight:800;border-radius:50%;min-width:36px;color:var(--purple);text-align:center}.first{border-color:var(--a);background:#ceff4114}.endtitle{margin:20px 0;text-align:center}.rank{margin:24px 0;display:grid;gap:10px}.rank .member{--sz:64px;font-size:1.24rem}
+.remote header{border:0;justify-content:center}.remote main{margin:0}.pad{min-height:80vh;min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,60px);text-align:center}.pad .portrait{--sz:68px}.pad .me{font-size:1.6rem;font-weight:800;overflow-wrap:anywhere}.buzz{--live:#dcfb53;--side:#779215;--ink:#172008;--glow:#cbfa4633;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;font-weight:900;width:min(72vw,46vh,440px);border-radius:50%;aspect-ratio:1;border:3px solid #ffffff42;box-shadow:inset 0 -10px 0 #0000000d,0 .45em 0 var(--side),0 .66em 0 #342e51,0 .78em 0 #080710,0 0 0 .72em #322e4e,0 0 0 .79em #5a5379,0 0 100px 1em var(--glow);background:linear-gradient(155deg,#fff4,transparent 60%),var(--live);color:var(--ink);font-size:min(5.2vw,3.3vh,31px);padding:0;transition:all .15s;user-select:none;touch-action:none;-webkit-user-select:none}.buzz svg{width:34%;height:36%}.buzz:not(:disabled):hover{background-color:var(--live)}.buzz:disabled{--live:#494561;--ink:#d6d2f1;--side:#28253f;--glow:#31256244;opacity:1}.buzz.mine{--live:#65ffd0;--ink:#0b3026;--side:#217e68;--glow:#32fbaf47;animation:pop .36s}.buzz:not(:disabled):active,.buzz.pressed{transform:translateY(.3em) scale(.98)}.padstatus{min-height:58px;margin:14px 0 0;font-size:clamp(1.05rem,2vw,1.38rem)}.padstatus b{display:block;color:white}.padstatus.mine b{color:#7cf7c9}.media img,.media video{border-radius:14px;max-height:32vh;max-width:100%;margin-top:14px}.backdrop{position:fixed;inset:0;background:#090916de;z-index:10;display:grid;padding:18px;place-items:center;overflow:auto}.modal{width:min(100%,560px);max-height:90vh;max-height:90dvh;overflow:auto;display:grid;gap:18px;overscroll-behavior:contain}.modal .inv{padding:4px;background:none;gap:10px;overflow:visible}.modal .qr{width:180px}.modal .number{font-size:2.45rem}.modal .member{display:grid;grid-template-columns:40px minmax(0,1fr) 108px auto;--sz:40px;padding:8px;gap:8px}.modal .member input{padding:6px 8px;height:44px}.modal .member button{min-height:44px;width:40px}.modal input[type=number]{appearance:textfield;-moz-appearance:textfield}.modal input::-webkit-inner-spin-button{display:none}.modal .stack{gap:9px}.modal button.danger{background:#ff718214}.scrollLock{overflow:hidden}.foot{color:#9996b7;font-size:.9rem}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.025)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:1740px){:root{font-size:min(1.12vw,36px);--max:90vw}.entry{max-width:75vw}.form,.stack{gap:1.4rem}input,.primary.big{height:3.5rem}.icon{width:2.8rem;height:2.8rem}.member{--sz:3.5rem}.roster,.team{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}.team.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}.tile{max-height:none;min-height:10.6vh}.qr{width:18vw}.picks{gap:1rem}.frame .card,.modal{max-width:34rem;width:100%}.role,.small{font-size:1rem}}
+@media(max-width:1000px){.entry{gap:28px;grid-template-columns:1fr 1.05fr}.entry .card{padding:24px}.picks{gap:12px}.room{grid-template-columns:minmax(280px,1fr) 1.24fr}.control{padding:.72rem}.control label{display:none}.topic{font-size:.96rem}.category{grid-template-columns:minmax(183px,1.7fr) repeat(5,minmax(0,1fr))}.shorten{font-size:0}.shorten .ico{font-size:19px}.brand{font-size:1.53rem}.bar{gap:10px}.role{display:none}.team.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}.team.large .member{font-size:1rem;--sz:48px}}
+@media(max-width:800px){.entry{grid-template-columns:1fr;max-width:530px;margin:auto;min-height:unset}.intro{display:none}.room{grid-template-columns:1fr}.inv{gap:12px}.qr{width:min(50vw,245px)}.inv .number{font-size:2.8rem}.category{grid-template-columns:repeat(5,minmax(0,1fr))}.topic{grid-column:1/-1;font-size:1.05rem}.board{gap:16px}.tile{min-height:60px;border-radius:12px;font-size:clamp(1.06rem,4.6vw,1.5rem)}.tile small{font-size:.68rem;max-width:94%;overflow-wrap:anywhere}.roster{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:14px 0}.roster .member{padding:7px 9px;gap:8px;font-size:.92rem}.roster .portrait{--sz:35px}.roster .member .score{font-size:1.1rem}.roster .member{display:grid;grid-template-columns:auto 1fr;row-gap:1px}.roster .portrait{grid-row:1/3}.tray{gap:6px}.tray .control,.tray .icon,.tray .chip{padding:9px;min-height:44px}.brand{font-size:1.4rem}.brand svg{width:1.05em}.tray .chip{font-size:.92rem;gap:5px}.wrap{width:93%}header{min-height:68px;gap:6px}.q{gap:16px}.qpaper{padding:24px 15px}.qpaper h1{font-size:clamp(1.38rem,5.2vw,2rem)}.team.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));gap:9px}.team.large .member{font-size:.92rem;padding:10px;gap:8px;--sz:40px;flex-wrap:wrap}.team.large .member .name{min-width:50%}.member .badge{font-size:.84rem}.q .team .score{font-size:1rem}.bar h1{font-size:1.55rem}.verdict{gap:10px}.verdict button{min-height:58px;padding:10px}.secret{padding:14px 8px;gap:10px}.secret strong{font-size:1.15rem}.modal{padding:18px}.modal .member{grid-template-columns:34px minmax(0,1fr) 88px auto;font-size:.94rem;--sz:34px}.backdrop{padding:8px}.frame{min-height:unset}.card{border-radius:22px}.hideSm{display:none}.join #head{justify-content:center}.join .brand{font-size:1.8rem}.join main{margin-top:24px}.field .pin{font-size:1.1rem}.pad{min-height:78svh;gap:5vh}.panel .rank .member{--sz:46px;font-size:1.02rem}.q .bar .link{font-size:.9rem}main{margin-top:20px}}
+@media(max-width:475px){.form{gap:20px}.fields{grid-template-columns:1fr}.field input{height:49px;margin-top:5px}.picks{gap:12px 10px}.entry .card{padding:22px 18px}.uploadTxt{font-size:.84rem}.primary.big{min-height:54px}.chip .ico{display:none}.lobby{gap:15px}.modal .member{gap:5px}.control{font-size:.88rem}.qpaper .topic{font-size:.95rem}.q .verdict button{font-size:1.02rem}.shorten{font-size:0}.brand{gap:3px}.tray .icon{width:39px}.join header{border:0}.join main{margin-top:7px}.role{display:none}}
+@media(max-width:360px){.tray{gap:3px}.brand{font-size:1.22rem}.tray .control,.tray .icon,.tray .chip{padding:7px}.tile{font-size:1rem}.uploadTxt{max-width:40%;text-align:right}.modal .member{grid-template-columns:minmax(0,1fr) 80px auto}.modal .portrait{display:none}.choices{grid-template-columns:1fr}.entry .card{padding:16px}.tray .icon{width:34px}}
+@media(max-height:510px) and (orientation:landscape){.remote .pad{display:grid;grid-template-columns:1fr 1fr 1fr;min-height:66vh}.buzz{width:47vh;justify-self:center}.remote .me{flex-direction:column}.remote header{min-height:50px}.remote .padstatus{font-size:1rem}}
+#enter .createBtn{min-height:55px;width:100%;margin-top:-10px;background:#483780;border-color:#9077ed;font-size:1.08rem;color:white}#enter .createBtn:hover{background:#5a44a3}
+</style>
+</head>
+<body>
+<div class="wrap"><header id="head"></header><main id="app"><div class="splash center">ԲԼԻՑ…</div></main></div>
+<div id="overlay" class="backdrop" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" class="card modal"></section></div>
+<div class="note" id="note" role="status" hidden></div><div class="alert" id="alert" role="alert" hidden>Կապը վերականգնվում է…</div>
+<template id="art">
+<svg class="illustration" viewBox="0 0 560 351" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <radialGradient id="gl"><stop stop-color="#9c76ff" stop-opacity=".35"/><stop offset="1" stop-color="#8b58ef" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pl"><stop stop-color="#403187"/><stop offset=".17" stop-color="#9775ff"/><stop offset=".3" stop-color="#7a58e4"/><stop offset=".7" stop-color="#5035a5"/><stop offset=".94" stop-color="#2d1f6d"/></linearGradient>
+ <linearGradient id="hi" x2=".65" y2="1"><stop stop-color="#e1d5ff"/><stop offset=".35" stop-color="#a38aff"/><stop offset=".95" stop-color="#6945d1"/></linearGradient>
+ <linearGradient id="bt"><stop stop-color="#8da42a"/><stop offset=".16" stop-color="#d1ed37"/><stop offset=".56" stop-color="#adc321"/><stop offset=".94" stop-color="#7d8c12"/></linearGradient>
+ <linearGradient id="yt" x2=".4" y2="1"><stop stop-color="#f4ff9f"/><stop offset="1" stop-color="#cef439"/></linearGradient>
+ <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c1aaff" opacity=".25"/></pattern>
+</defs>
+<ellipse cx="275" cy="175" rx="267" ry="175" fill="url(#gl)"/><rect x="20" y="25" width="530" height="300" fill="url(#dots)"/>
+<g transform="rotate(-13 278 179)">
+ <ellipse cx="272" cy="205" rx="250" ry="77" fill="none" stroke="#aa90ff" opacity=".36" stroke-dasharray="6 7"/>
+ <ellipse cx="272" cy="205" rx="214" ry="116" fill="none" stroke="#aa90ff" opacity=".2"/>
+ <ellipse cx="269" cy="245" rx="154" ry="65" fill="#100927" opacity=".6"/>
+ <path d="M124 185v32a148 72 0 0 0 296 0v-32" fill="url(#pl)" stroke="#372879" stroke-width="4"/>
+ <ellipse cx="272" cy="185" rx="148" ry="72" fill="url(#hi)" stroke="#c6afff" stroke-width="3"/>
+ <ellipse cx="272" cy="181" rx="124" ry="59" fill="#2c2065" stroke="#6745c7" stroke-width="5"/>
+ <path d="M162 132v41a110 53 0 0 0 220 0v-41" fill="url(#bt)"/>
+ <ellipse cx="272" cy="132" rx="110" ry="53" fill="url(#yt)" stroke="#f0ff9a" stroke-width="3"/>
+ <path d="M184 116Q213 89 270 89" stroke="white" opacity=".78" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <path d="m288 97-72 43h46l-12 28 78-49-51 1z" fill="#2e235e"/>
+ <path d="M148 233l7 5m8 5 9 4m10 5 9 3" stroke="#302766" stroke-width="6" stroke-linecap="round"/>
+ <path d="M225 53l-7-27m56 24 8-39m41 47 18-25" stroke="#dacbff" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path d="m66 113 11-17 1 18 18 5-17 6-4 19-7-18-18-5zM446 214l5-12 4 12 13 4-13 4-4 14-5-14-12-4z" fill="#e4d7ff"/>
+<path d="m452 41-38 48 26 1-9 32 47-54-31 1z" fill="#dafa54"/><path d="m93 236-32 35 22 1-6 24 38-42-24 2z" fill="#ad90ff"/>
+<circle cx="135" cy="55" r="8" fill="#dafa54"/><circle cx="480" cy="146" r="5" fill="#b396ff"/><circle cx="389" cy="283" r="7" fill="#dafa54"/>
+</svg>
+</template>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),app=$('app'),head=$('head'),originGame='https://blitz-game-zeta.vercel.app/',service='https://blitz-hy-rooms.subtleabode4097.chatgpt.site';
+const inSite=location.hostname.endsWith('.chatgpt.site')||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+const endpoint=inSite?'/play':service+'/play';
+const cleanHash=location.hash.slice(1), options=new URLSearchParams(location.search);
+const role=cleanHash==='host'||options.has('host')?'host':cleanHash==='tv'||options.has('tv')?'tv':'player';
+const host=role==='host', tv=role==='tv', guest=role==='player';
+const paths={
+ bolt:'<path fill="currentColor" stroke="none" d="M14.5.5 2.8 14h7.45L8.5 23.5 21.8 9H14z"/>',
+ check:'<path d="m5 12 4 4 10-10"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',people:'<circle cx="9" cy="7.5" r="3.6"/><path d="M2 20v-2a6 4 0 0 1 6-4h2a6 4 0 0 1 6 4v2M16 4a4 4 0 0 1 0 7m2 3q4 1 4 5"/>',
+ screen:'<rect x="2" y="3" width="20" height="15" rx="3"/><path d="M8 22h8m-4-4v4"/>',
+ full:'<path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/>',
+ qr:'<path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 15v6h-3m-3 0h-1"/>',
+ edit:'<path d="M4 20l1-5L17 3a3 3 0 0 1 4 4L9 19zM14 6l4 4m-4 10h7"/>',
+ exit:'<path d="M11 4H4v16h7M10 12h12m-5-5 5 5-5 5"/>',
+ link:'<path d="m10 14 4-4m-6 0-3 3a5 5 0 0 0 7 7l3-3M9 7l3-3a5 5 0 0 1 7 7l-3 3"/>',
+ play:'<path d="M6 3v18l15-9z" fill="currentColor"/>',
+ photo:'<path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v11q0 2-2 2H4q-2 0-2-2V8q0-2 1-2z"/><circle cx="12" cy="13" r="4"/>',
+ more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+ film:'<path d="m2 8 19-5 1 5-19 5zM3 13h18v8H3zM7 7l4 3m2-5 4 3"/>',
+ logic:'<path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4m-2-5v-5L9 9m3 3 3-3"/>',
+ world:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>',
+ arm:'<path d="M1 20 10 5l9 15zm13-9 3-5 6 14h-4M6 12l4 1 3-3"/>',
+ music:'<path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="5.6" cy="17.8" rx="3.5" ry="3"/><ellipse cx="17.6" cy="14.8" rx="3.5" ry="3"/>',
+ eye:'<path d="M1 12q11-16 22 0-11 16-22 0z"/><circle cx="12" cy="12" r="3"/>',
+ audio:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/>',
+ lock:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
+ reset:'<path d="M3 3v6h6M4 8a9 9 0 1 1 1 10"/>'
+};
+function ic(key){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">'+paths[key]+'</svg>'}
+const escapeText=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(action,label,cls='',icon='',attr='')=>'<button type="button" class="'+cls+'" data-action="'+action+'" '+attr+'>'+(icon?ic(icon):'')+label+'</button>';
+const iconBtn=(a,k,title)=>btn(a,'','icon',k,'aria-label="'+title+'" title="'+title+'"');
+const palette=['#ffc369','#a991ff','#66dfc6','#ff96b1','#80caff','#e7ee74','#63c1ff','#ffac75','#d5afff','#78e5a5'];
+function portrait(pic){
+ const idx=Number(pic);
+ if(!Number.isInteger(idx)||idx<0||idx>9)return '<span class="portrait"><img alt="" src="'+escapeText(pic)+'"></span>';
+ const animal=['🦊','🐼','🐸','🐱','🐶','🦁','🐨','🐯','🐰','🐻'][idx];
+ return '<span class="portrait" style="--c:'+palette[idx]+'"><svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="47" font-size="43" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">'+animal+'</text></svg></span>'
+}
+const cats=[['Կինո և սերիալներ','film','#bcabff','#51408e'],['Տրամաբանություն','logic','#ffc482','#74413b'],['Աշխարհ','world','#72dfd7','#205456'],['Հայաստան','arm','#ff9bbd','#793559'],['Երաժշտություն','music','#8ac8ff','#2b4c86']];
+const prices=[[100,200,300,400,500],[400,600,800,1000,1200]];
+const messages={missing:'Սենյակը չգտնվեց։ Ստուգիր խաղի կոդը։',forbidden:'Այս սարքը չունի վարողի իրավունք։',removed:'Դու այլևս այս խաղում չես։',ended:'Խաղն ավարտվել է։',full:'Բոլոր 20 տեղերը զբաղված են։',invalid:'Ստուգիր մուտքագրված տվյալները։',duplicate:'Այս անունն արդեն ընտրված է։ Ընտրիր մեկ ուրիշը։',retry:'Չհաջողվեց պահպանել։ Կրկին փորձիր։',stale:'Խաղի վիճակը փոխվել է։ Փորձիր կրկին։',offline:'Կապի խնդիր կա։ Ստուգիր ինտերնետը։'};
+const readStore=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
+const store=(key,val)=>{try{if(val)localStorage.setItem(key,JSON.stringify(val));else localStorage.removeItem(key)}catch{}};
+const getKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const stash='blitz-6-'+role;
+const prefill=/^\d{5}$/.test(options.get('room'))?options.get('room'):'';
+let auth=readStore(stash), state=null, pending=false, offline=false, pollId=0, cycle=0, reconnects=0,toastHandle,pic='',uploaded='',hiddenAnswer=false,dialog='',focusBefore=null;
+let media={};
+if(auth&&prefill&&auth.code!==prefill)auth=null;
+const toast=t=>{clearTimeout(toastHandle);$('note').textContent=t;$('note').hidden=false;toastHandle=setTimeout(()=>$('note').hidden=true,3900)};
+const sayError=e=>toast(messages[e.message]||messages.offline);
+const brand='<div class="brand">'+ic('bolt')+'<strong>ԲԼԻՑ</strong>';
+function header(){
+ const extras=guest?'':(auth?btn('invite',auth.code,'chip','qr','aria-label="Խաղի կոդ՝ '+auth.code+'"'):'')+(host&&state?btn('scores','Միավորներ','control shorten','edit','aria-label="Միավորներ" title="Միավորներ"'):'')+iconBtn('full','full','Ամբողջ էկրան')+(auth?iconBtn('menu','more','Կարգավորումներ'):'');
+ head.innerHTML=brand+(!guest?'<span class="role">'+(host?'Վարող':'Ընդհանուր էկրան')+'</span>':'')+'</div>'+(extras?'<div class="tray">'+extras+'</div>':'')
+}
+async function api(op,data={},credentials=auth){
+ const abort=new AbortController(),stop=setTimeout(()=>abort.abort(),11000);
+ try{
+  const reply=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},cache:'no-store',credentials:'omit',body:JSON.stringify({op,role,code:credentials?.code,key:credentials?.key,...data}),signal:abort.signal});
+  if(!reply.ok)throw Error('offline');
+  const obj=await reply.json();if(obj.error)throw Error(obj.error);return obj
+ }finally{clearTimeout(stop)}
+}
+function online(val){offline=!val;$('alert').hidden=val;if(guest&&$('buzzer'))$('buzzer').disabled=offline||pending||state?.light!=='open'}
+function use(v){
+ if(!v||v.same||v.closed||(state&&v.rev<=state.rev))return;
+ const old=state;state=v;
+ if(!old||old.phase!==v.phase||old.current!==v.current){window.speechSynthesis?.cancel();hiddenAnswer=false;window.scrollTo(0,0)}
+ if(guest&&old&&old.light===v.light&&old.phase===v.phase&&v.turn===old.turn)return;
+ if(v.phase==='question'&&v.winner&&old?.winner!==v.winner&&host&&navigator.vibrate)navigator.vibrate(120);
+ if(guest&&v.light==='mine'&&old?.light!=='mine'&&navigator.vibrate)navigator.vibrate(100);
+ render();
+}
+function schedule(ms){
+ clearTimeout(pollId);if(!auth)return;
+ const speed=document.hidden?4200:!state?1300:state.phase==='question'?(guest?740:285):state.phase==='board'?(guest?640:950):state.phase==='lobby'?1050:2450;
+ pollId=setTimeout(sync,ms??speed)
+}
+async function sync(){
+ const session=auth;if(!session)return;
+ const job=++cycle;
+ try{
+  const v=await api('state',{rev:state?.rev??-1},session);
+  if(session!==auth||cycle!==job)return;
+  reconnects=0;online(true);use(v)
+ }catch(e){
+  if(session!==auth||cycle!==job)return;
+  if(['missing','forbidden','removed'].includes(e.message)){forget();sayError(e);return}
+  if(++reconnects>=2||!state)online(false)
+ }finally{if(auth===session&&cycle===job)schedule(reconnects?Math.min(5000,700*reconnects):undefined)}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth)sync()});
+window.addEventListener('online',()=>{if(auth)sync()});
+function forget(){
+ store(stash,null);auth=null;cycle++;clearTimeout(pollId);state=null;pic=uploaded='';online(true);closeDialog();window.speechSynthesis?.cancel();render()
+}
+function attach(creds,v){
+ auth={...creds,code:v.code};store(stash,auth);online(true);state=null;use(v);schedule()
+}
+async function act(op,params={}){
+ if(pending||!state)return;
+ pending=true;
+ const original=auth;
+ if(op==='buzz'&&$('buzzer')){$('buzzer').disabled=true;$('buzzer').classList.add('pressed')}
+ try{
+  const v=await api(op,params);if(auth!==original)return;
+  if(v.closed){forget();return true}
+  online(true);use(v);return true
+ }catch(e){sayError(e);if(auth===original)sync();return false}
+ finally{
+  pending=false;
+  if($('buzzer')){$('buzzer').disabled=state?.light!=='open'||offline;$('buzzer').classList.remove('pressed')}
+ }
+}
+function entry(){
+ const title=host?'Վարի՛ր խաղը':tv?'Ընդհանուր էկրան':'Միացի՛ր խաղին';
+ const note=host?'Բացիր սենյակ և հրավիրիր խաղացողներին։':tv?'Մուտքագրիր վարողի էկրանին երևացող կոդը։':'Միանալու համար լրացրու տվյալներդ։ Նոր խաղ ստեղծելու համար կոդ պետք չէ։';
+ const pin='<label class="field">Խաղի կոդ<input class="pin" id="pin" name="code" inputmode="numeric" required autocomplete="off" pattern="[0-9]{5}" maxlength="5" value="'+prefill+'" placeholder="00000" aria-label="Խաղի կոդ"></label>';
+ const nick='<label class="field">Քո անունը<input id="nickname" autocomplete="off" maxlength="24" required placeholder="Անուն կամ մականուն"></label>';
+ const picks='<div><div class="between"><span class="legend">Քո նկարը</span>'+btn('photo','Վերբեռնել նկար','uploadTxt','photo')+'</div><div class="picks">'+palette.slice(0,9).map((c,i)=>btn('pic-'+i,portrait(i),'choice','','aria-label="Ընտրել նկար '+(i+1)+'" aria-pressed="false"')).join('')+btn('photo',ic('photo'),'photo','','id="preview" aria-label="Ընտրել լուսանկար"')+'</div><input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp,image/avif"></div>';
+ const explain=host?'<div class="stack"><p>'+ic('people')+' Մինչև 20 խաղացող</p><p>'+ic('lock')+' Ճիշտ պատասխանը կտեսնես միայն դու։</p><p>'+ic('screen')+' Հեռուստացույցի համար բացիր ընդհանուր էկրանը։</p></div>':tv?pin:'<div class="fields">'+pin+nick+'</div>'+picks;
+ app.innerHTML='<div class="entry"><div class="intro">'+$('art').innerHTML+'<h1>Առաջինը <span class="lime">սեղմիր։</span></h1><p>2 փուլ &nbsp; · &nbsp; 5 թեմա &nbsp; · &nbsp; 50 հարց</p></div><form class="card form" id="enter" novalidate><div><h1 class="heroTitle">'+title+'</h1><p class="muted">'+note+'</p></div>'+explain+'<button class="primary big" id="submit">'+ic(host?'play':tv?'screen':'bolt')+(host?'Ստեղծել խաղ':tv?'Բացել էկրանը':'Միանալ խաղին')+'</button>'+(guest?btn('createGame','Ստեղծել նոր խաղ','createBtn','play'):'')+'</form></div>';
+ if($('pin'))$('pin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5)};
+ if($('file'))$('file').onchange=loadPortrait;
+ $('enter').onsubmit=register
+}
+function setPic(v){
+ pic=v;
+ document.querySelectorAll('.choice,.photo').forEach(el=>{
+  const match=el.id==='preview'?v===uploaded&&!!v:el.dataset.action==='pic-'+v;
+  el.classList.toggle('on',match);el.setAttribute('aria-pressed',match)
+ })
+}
+async function loadPortrait(e){
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ if(f.size>15000000||!/^image\/(jpeg|png|avif|webp)$/i.test(f.type)){toast('Ընտրիր մինչև 15 ՄԲ ծավալով նկար։');return}
+ const url=URL.createObjectURL(f);$('submit').disabled=true;
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const c=document.createElement('canvas');c.width=c.height=112;
+  const n=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-n)/2,(img.height-n)/2,n,n,0,0,112,112);
+  uploaded=c.toDataURL('image/jpeg',.76);if(uploaded.length>15800)uploaded=c.toDataURL('image/jpeg',.5);
+  $('preview').innerHTML=portrait(uploaded);setPic(uploaded)
+ }catch{toast('Նկարը չի բացվում։ Փորձիր ուրիշ նկար։')}finally{URL.revokeObjectURL(url);$('submit').disabled=false}
+}
+async function register(e){
+ e.preventDefault();if(pending)return;
+ const code=$('pin')?.value,name=$('nickname')?.value.trim();
+ if(!host&&!/^\d{5}$/.test(code)){$('pin').focus();toast('Մուտքագրիր հնգանիշ կոդը։');return}
+ if(guest&&!name){$('nickname').focus();toast('Գրիր քո անունը։');return}
+ if(guest&&!pic){toast('Ընտրիր նկար կամ վերբեռնիր քոնը։');return}
+ const btnEl=$('submit');btnEl.disabled=true;pending=true;
+ const existing=readStore(stash),credentials={code,key:tv?'':guest&&existing?.code===code?existing.key:getKey()};
+ try{
+   const v=await api(host?'create':tv?'state':'join',guest?{name,pic}:{},credentials);
+   if(guest){credentials.name=name;credentials.pic=pic}
+   attach(credentials,v)
+ }catch(e){
+   if(!inSite&&!messages[e.message]&&navigator.onLine){toast('Միանում ենք խաղի սերվերին…');location.replace(service+'/'+location.search+location.hash)}
+   else sayError(e)
+ }finally{pending=false;btnEl.disabled=false}
+}
+function invite(){
+ return '<div class="inv"><h2>Միացի՛ր խաղին</h2><div class="qr"><img width="171" height="160" alt="Սկանավորիր՝ խաղին միանալու համար" src="data:image/png;base64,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"></div><div><p>Խաղի կոդ</p><div class="number">'+auth.code+'</div></div><p class="joinNote">Սկանավորիր հեռախոսով ու մուտքագրիր կոդը։</p>'+(!tv?btn('copy','Պատճենել հղումը','control','link'):'')+'</div>'
+}
+function lobby(){
+ return '<div class="room"><div class="card inv">'+invite()+'</div><div class="card lobby"><div class="between"><h2>Խաղացողներ</h2><span class="pill">'+ic('people')+state.players.length+' / 20</span></div>'+(state.players.length?'<div class="team">'+state.players.map(p=>member(p)).join('')+'</div>':'<div class="empty"><div class="rowpic">'+[0,1,2].map(portrait).join('')+'</div><h2>Սպասում ենք խաղացողներին</h2><p>Այստեղ կերևան նրանց անուններն ու նկարները։</p></div>')+'<div class="lobbyBottom">'+(host?btn('start','Սկսել խաղը','primary big','play',state.players.length?'':'disabled')+'<div class="center flex">'+btn('tv','Ընդհանուր էկրան','link','screen')+btn('media','Կինոնյութեր','link','film')+'</div>':'<div class="center"><i class="dot"></i>Սպասում ենք վարողին</div>')+'</div></div></div>'
+}
+function member(p,action='',rank=0){
+ const live=state.winner===p.id,tried=state.tried.includes(p.id);
+ const badge=live?'<p class="badge">'+ic('bolt')+'Պատասխանում է</p>':tried?'<p>Արդեն պատասխանել է</p>':'';
+ const inner=(rank?'<b class="place">'+rank+'</b>':'')+portrait(p.pic)+'<div class="name"><b>'+escapeText(p.name)+'</b>'+badge+'</div><span class="score '+(p.score<0?'neg':'')+'">'+p.score+'</span>';
+ const cls='member'+(live?' lit':'')+(tried?' retired':'')+(rank===1?' first':'');
+ return action?btn(action+':'+p.id,inner,cls,'',action==='select'&&(live||tried)?'disabled style="opacity:'+(live?1:.5)+'"':''):'<div class="'+cls+'">'+inner+'</div>'
+}
+function player(){
+ const light=state.light,done=state.phase==='end';
+ const info=({wait:['Սպասիր',done?'Խաղն ավարտվեց։':'Սպասում ենք հարցին։'],open:['Պատասխանել','Գիտե՞ս պատասխանը։ Սեղմիր։'],mine:['Քո հերթն է','Դու առաջինն ես։ Պատասխանիր բարձրաձայն։'],busy:['Սպասիր','Մեկ ուրիշն է պատասխանում։'],out:['Սպասիր','Դու արդեն պատասխանել ես։']})[light];
+ return '<div class="pad"><div class="center me">'+portrait(auth.pic)+'<span class="txt">'+escapeText(auth.name)+'</span></div>'+btn('buzz',ic(light==='mine'?'check':'bolt')+'<span>'+info[0]+'</span>','buzz '+light,'','id="buzzer" '+(light==='open'&&!offline?'':'disabled'))+'<div aria-live="polite" class="padstatus '+light+'"><b>'+info[1]+'</b><span class="small dim">Խաղի կոդ &nbsp; '+auth.code+'</span></div></div>'
+}
+function summary(){
+ const l=state.last;
+ return l?'<div role="status" class="summary '+(l.delta>0?'lime':'neg')+'">'+escapeText(l.name)+' &nbsp; '+(l.delta>0?'+':'')+l.delta+' &nbsp; · &nbsp; '+(l.delta>0?'Ճիշտ է':'Սխալ է')+'</div>':''
+}
+const theme=c=>'style="--tint:'+cats[c][2]+';--dark:'+cats[c][3]+'"';
+function board(){
+ const r=state.round,complete=state.played.length===25;
+ const tiles=c=>prices[r].map((v,i)=>{
+   const index=r*25+c*5+i,used=state.played.includes(index);
+   return btn('q:'+index,used?ic('check'):v+(index===8?'<small>+100</small>':''),'tile'+(used?' used':''),'','aria-label="'+cats[c][0]+' '+v+'" '+(tv||used?'disabled':''))
+ }).join('');
+ return '<div class="bar"><h1>'+(r?'Երկրորդ փուլ':'Առաջին փուլ')+'</h1><span class="pill"><i class="dot"></i>'+state.played.length+' / 25</span></div>'+summary()+'<div class="team roster">'+state.players.map(p=>member(p,host?'edit':'')).join('')+'</div>'+(complete&&host?'<div class="space">'+btn(r?'finishNow':'next',r?'Տեսնել արդյունքները':'Անցնել երկրորդ փուլ','primary big','play')+'</div>':'')+'<div class="board">'+cats.map(([name,icon],c)=>'<div class="category" '+theme(c)+'><div class="topic">'+ic(icon)+name+'</div>'+tiles(c)+'</div>').join('')+'</div><div class="bar space"><span class="foot">'+(tv?'Հարցն ընտրում է վարողը։':'Ընտրիր թեման ու հարցի արժեքը։')+'</span>'+(host?btn('finish','Ավարտել խաղը','link'):'')+'</div>'
+}
+function question(){
+ const i=state.current,c=Math.floor(i%25/5),w=state.players.find(p=>p.id===state.winner);
+ const leader=w?'<span class="winner">'+ic('bolt')+escapeText(w.name)+' · Պատասխանում է</span>':'<span class="flex"><i class="dot"></i>Սպասում ենք կոճակի սեղմմանը</span>';
+ const judge=host?'<div class="secret">'+ic('lock')+'<span class="dim small">Միայն վարողին</span><strong>'+(hiddenAnswer?'••••••':escapeText(state.answer))+'</strong>'+iconBtn('toggle','eye',hiddenAnswer?'Ցույց տալ պատասխանը':'Թաքցնել պատասխանը')+'</div>':'';
+ const controls=host?'<div class="verdict">'+btn('yes','Ճիշտ է','good','check',w?'':'disabled')+btn('no','Սխալ է','bad','x',w?'':'disabled')+'</div><div class="bar">'+btn('clear','Կրկին բացել','link','reset',w||state.tried.length?'':'disabled')+btn('skip','Փակել հարցը','link','x')+'</div>':'';
+ return '<div class="q"><div class="qpaper" '+theme(c)+'><div class="topic">'+ic(cats[c][1])+cats[c][0]+' · '+state.value+' միավոր'+(i===8?' (+100)':'')+'</div><h1>'+escapeText(state.q)+'</h1><div class="media" id="media"></div></div>'+judge+'<div class="bar"><div role="status">'+leader+'</div>'+(host?iconBtn('read','audio','Կարդալ հարցը'):'')+'</div><div class="team large">'+state.players.map(p=>member(p,host?'select':'')).join('')+'</div>'+controls+summary()+'</div>'
+}
+function end(){
+ let players=[...state.players].sort((a,b)=>b.score-a.score);
+ return '<div class="panel"><h1 class="endtitle">Խաղի արդյունքները</h1><div class="rank">'+players.map(p=>member(p,'',1+players.findIndex(x=>x.score===p.score))).join('')+'</div>'+(host?'<div class="choices">'+btn('replay','Կրկին խաղալ','primary','reset')+btn('closeRoom','Փակել սենյակը','danger','exit')+'</div>':'')+'</div>'
+}
+function render(){
+ document.body.className=guest?(state?'remote':'join'):role;
+ header();
+ if(!auth){entry();return}
+ if(!state){app.innerHTML='<div class="splash center">Միանում ենք…</div>';return}
+ const oldMedia=$('media')?.firstElementChild;
+ app.innerHTML=guest?player():({lobby,board,question,end})[state.phase]();
+ if($('media')&&host&&media[state.current]){
+   const m=media[state.current],el=oldMedia?.src===m.url?oldMedia:document.createElement(m.video?'video':'img');
+   if(el!==oldMedia){el.src=m.url;el.controls=true;el.alt='Կինոնյութ'}$('media').append(el)
+ }
+}
+function closeDialog(){
+ $('overlay').hidden=true;$('sheet').replaceChildren();dialog='';document.body.classList.remove('scrollLock');focusBefore?.focus?.({preventScroll:true})
+}
+function modal(title,html,mode='dialog'){
+ focusBefore=document.activeElement;dialog=mode;$('sheet').innerHTML='<div class="between"><h2 id="dlgTitle">'+title+'</h2>'+iconBtn('cancel','x','Փակել')+'</div>'+html;
+ $('overlay').hidden=false;document.body.classList.add('scrollLock');$('sheet').querySelector('button')?.focus()
+}
+function confirmIt(title,desc,action,word){modal(title,'<p>'+desc+'</p><div class="choices">'+btn('cancel','Չեղարկել')+btn(action,word,'primary')+'</div>')}
+function scores(id=''){
+ const ps=state.players.filter(p=>!id||p.id===id);
+ modal('Խմբագրել միավորները','<p>Գրիր վերջնական միավորը և սեղմիր նշանը։</p><div class="stack">'+(ps.length?ps.map(p=>'<form class="member editRow" data-id="'+p.id+'" data-old="'+p.score+'">'+portrait(p.pic)+'<b>'+escapeText(p.name)+'</b><input required type="number" min="-9999999" max="9999999" step="1" aria-label="'+escapeText(p.name)+'" value="'+p.score+'"><button class="icon primary" aria-label="Պահպանել">'+ic('check')+'</button></form>').join(''):'<p>Դեռ խաղացողներ չկան։</p>')+'</div>','scores');
+ for(const row of document.querySelectorAll('.editRow'))row.onsubmit=async e=>{
+  e.preventDefault();const s=row.querySelector('input').valueAsNumber;
+  if(!Number.isInteger(s))return;
+  if(await act('score',{id:row.dataset.id,score:s,before:+row.dataset.old})){row.dataset.old=String(s);toast('Միավորը պահպանվեց։');if(id)closeDialog()}
+ };
+ if(id)$('sheet').querySelector('input')?.select()
+}
+function manage(){
+ modal('Խաղացողներ','<div class="stack">'+state.players.map(p=>'<div class="member">'+portrait(p.pic)+'<b>'+escapeText(p.name)+'</b><span></span>'+iconBtn('remove:'+p.id,'x','Հեռացնել')+'</div>').join('')+'</div>')
+}
+function cinema(){
+ modal('Կինոնյութեր','<p>Ընտրիր պատկեր կամ հոլովակ։ Նյութերը կմնան միայն այս սարքում մինչև էջը թարմացնելը։</p><div class="stack">'+[0,1].map(r=>'<h3>Փուլ '+(r+1)+'</h3>'+prices[r].map((n,i)=>'<div class="between"><b>'+n+'</b>'+btn('file:'+(25*r+i),media[25*r+i]?'Փոխել ֆայլը':'Ընտրել ֆայլ','control','film')+(media[25*r+i]?iconBtn('rmfile:'+(25*r+i),'x','Հեռացնել'):'')+'</div>').join('')).join('')+'</div><input type="file" id="clip" accept="image/*,video/*" hidden>')
+}
+async function clipboard(s){
+ try{await navigator.clipboard.writeText(s);toast('Հղումը պատճենվեց։')}catch{modal('Հղում','<p class="txt">'+escapeText(s)+'</p>')}
+}
+async function dispatch(a){
+ const [cmd,arg]=a.split(':');
+ if(cmd==='createGame'&&guest&&!pending){
+  const old=readStore('blitz-6-host');
+  if(old?.code){modal('Ակտիվ խաղ','<p>Նոր խաղ ստեղծելու դեպքում այս սարքում կբացվի նոր սենյակը։</p>'+btn('resumeHost','Վերադառնալ խաղին','primary')+btn('freshHost','Ստեղծել նոր խաղ'));return}
+  location.assign('?host&new');return
+ }
+ if(cmd==='resumeHost'){location.assign('?host');return}
+ if(cmd==='freshHost'){location.assign('?host&new');return}
+ if(cmd==='cancel'){closeDialog();return}
+ if(cmd==='full'){
+  try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen();else throw Error()}catch{toast('Ամբողջ էկրանի ռեժիմը հասանելի չէ։')}return
+ }
+ if(cmd.startsWith('pic-')){setPic(cmd.slice(4));return}
+ if(cmd==='photo'){$('file').click();return}
+ if(guest){if(cmd==='buzz'&&state?.light==='open'&&!offline)await act('buzz',{turn:state.turn});return}
+ if(!state)return;
+ if(cmd==='invite'){modal('Խաղի կոդ',invite());return}
+ if(cmd==='copy'){await clipboard(originGame+'?room='+auth.code);return}
+ if(cmd==='menu'){
+   modal('Կարգավորումներ',(host?btn('tv','Ընդհանուր էկրան','','screen')+btn('manage','Հեռացնել խաղացողին','','people',state.players.length?'':'disabled')+btn('media','Կինոնյութեր','','film')+(state.phase==='board'||state.phase==='question'?btn('finish','Ավարտել խաղը','','check'):'')+btn('closeRoom','Փակել սենյակը','danger','exit'):btn('leave','Դուրս գալ','','exit')));return
+ }
+ if(tv){if(cmd==='leave')forget();return}
+ if(!host)return;
+ const pid=state.winner,t=state.turn;
+ switch(cmd){
+  case 'scores':scores();break;
+  case 'edit':scores(arg);break;
+  case 'media':cinema();break;
+  case 'manage':manage();break;
+  case 'remove':confirmIt('Հեռացնե՞լ խաղացողին',escapeText(state.players.find(p=>p.id===arg)?.name||''),'kick:'+arg,'Հեռացնել');break;
+  case 'kick':if(await act('remove',{id:arg}))closeDialog();break;
+  case 'file':{
+   const f=$('clip');f.onchange=()=>{const file=f.files[0];if(!file)return;if(media[arg])URL.revokeObjectURL(media[arg].url);
+    media[arg]={url:URL.createObjectURL(file),video:file.type.startsWith('video/')};cinema();render()};f.click();break
+  }
+  case 'rmfile':URL.revokeObjectURL(media[arg].url);delete media[arg];cinema();render();break;
+  case 'tv':{
+   const tvURL=originGame+'?tv&room='+auth.code;
+   modal('Ընդհանուր էկրան','<p>Բացիր այս հղումը հեռուստացույցով։ Ճիշտ պատասխաններն ու կառավարման կոճակները չեն երևա։</p><p class="txt">'+originGame+'#tv</p><div class="number center">'+auth.code+'</div>'+btn('copytv','Պատճենել հղումը','','link')+'<a class="center" href="'+tvURL+'" target="_blank" rel="noopener noreferrer">Բացել նոր ներդիրում</a>');break
+  }
+  case 'copytv':await clipboard(originGame+'?tv&room='+auth.code);break;
+  case 'start':case 'next':case 'replay':await act(cmd);break;
+  case 'q':await act('pick',{index:Number(arg)});break;
+  case 'select':await act('select',{id:arg,previous:pid,turn:t});break;
+  case 'clear':await act('clear',{turn:t,previous:pid});break;
+  case 'yes':case 'no':if(pid)await act('mark',{ok:cmd==='yes',turn:t,id:pid});break;
+  case 'toggle':hiddenAnswer=!hiddenAnswer;render();break;
+  case 'skip':confirmIt('Փակե՞լ հարցը','Լրացուցիչ միավորներ չեն հաշվարկվի։','skipNow:'+t,'Փակել');break;
+  case 'skipNow':if(await act('skip',{turn:arg}))closeDialog();break;
+  case 'finish':confirmIt('Ավարտե՞լ խաղը','Կցուցադրվեն բոլոր խաղացողների միավորները։','finishNow','Ավարտել');break;
+  case 'finishNow':if(await act('finish'))closeDialog();break;
+  case 'closeRoom':confirmIt('Փակե՞լ սենյակը','Խաղացողներն ու միավորները կջնջվեն։','delete','Փակել');break;
+  case 'delete':await act('close');break;
+  case 'read':{
+    const voice=window.speechSynthesis?.getVoices().find(v=>/^hy/i.test(v.lang));
+    if(!voice){toast('Այս սարքում հայերեն ձայն չկա։');break}
+    window.speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(state.q);
+    utter.voice=voice;utter.lang=voice.lang;window.speechSynthesis.speak(utter);break
+  }
+ }
+}
+document.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0&&e.target.closest('#buzzer:not(:disabled)')){e.preventDefault();dispatch('buzz')}});
+document.addEventListener('click',e=>{
+ if(e.target===$('overlay')){closeDialog();return}
+ const button=e.target.closest('[data-action]');if(!button||button.disabled)return;
+ if(button.id==='buzzer'&&e.detail>0&&'PointerEvent' in window)return;
+ dispatch(button.dataset.action).catch(sayError)
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&dialog)closeDialog();
+ if(guest&&e.code==='Space'&&!e.repeat&&state&&state.light==='open'){e.preventDefault();dispatch('buzz')}
+ if(e.key==='Tab'&&dialog){
+ const els=Array.from($('sheet').querySelectorAll('button:not(:disabled),input:not([hidden]),a'));
+ if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1)?.focus()}
+ if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0]?.focus()}
+ }
+});
+window.speechSynthesis?.getVoices();
+if(host&&options.has('new')){
+ history.replaceState(null,'','?host');
+ auth=null;render();$('enter').requestSubmit();
+}else{render();if(auth)sync()}
+window.addEventListener('hashchange',()=>location.reload());
+</script>
+</body></html>
