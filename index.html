@@ -19,6 +19,8 @@ main{margin-top:clamp(22px,4vh,54px)}.entry{min-height:73vh;min-height:73svh;dis
 @media(max-width:360px){.tray{gap:3px}.brand{font-size:1.22rem}.tray .control,.tray .icon,.tray .chip{padding:7px}.tile{font-size:1rem}.uploadTxt{max-width:40%;text-align:right}.modal .member{grid-template-columns:minmax(0,1fr) 80px auto}.modal .portrait{display:none}.choices{grid-template-columns:1fr}.entry .card{padding:16px}.tray .icon{width:34px}}
 @media(max-height:510px) and (orientation:landscape){.remote .pad{display:grid;grid-template-columns:1fr 1fr 1fr;min-height:66vh}.buzz{width:47vh;justify-self:center}.remote .me{flex-direction:column}.remote header{min-height:50px}.remote .padstatus{font-size:1rem}}
 #enter .createBtn{min-height:55px;width:100%;margin-top:-10px;background:#483780;border-color:#9077ed;font-size:1.08rem;color:white}#enter .createBtn:hover{background:#5a44a3}
+.remote .pad{min-height:0;gap:clamp(22px,4vh,44px);padding:10px 0 18px}.remote #buzzer{width:min(68vw,37svh,385px);font-size:min(5vw,2.95svh,29px)}.remote .me .portrait{--sz:46px}.standings{max-width:620px;margin:auto;padding:16px}.standings h2{font-size:1.12rem;margin-bottom:12px}.standings .member{padding:8px 12px;gap:9px;margin-top:6px}.standings .portrait{--sz:38px}.standings .score{font-variant-numeric:tabular-nums}.standings .place{min-width:22px;text-align:center}
+.remote .standings{margin:0;width:100%;padding:0;grid-column:1/-1}.remote #points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.remote #points .member{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;padding:9px;margin:0}.remote #points .place{display:none}.remote #points .portrait{grid-row:1/3;--sz:clamp(28px,9vw,46px)}.remote #points .name{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:.9rem}.remote #points .score{margin:0;font-size:clamp(20px,5vw,29px);line-height:1.15}.remote .pad:has(.standings){display:flex}@media(orientation:landscape) and (max-height:540px){.remote .pad:has(.standings){display:grid;grid-template-columns:1fr 1fr;gap:16px}.remote .standings{grid-column:1;grid-row:1}.remote #points{grid-template-columns:1fr}.remote .standings+#buzzer{grid-column:2;grid-row:1/3}.remote .padstatus{margin:0}}
 </style>
 </head>
 <body>
@@ -234,10 +236,35 @@ function member(p,action='',rank=0){
  const cls='member'+(live?' lit':'')+(tried?' retired':'')+(rank===1?' first':'');
  return action?btn(action+':'+p.id,inner,cls,'',action==='select'&&(live||tried)?'disabled style="opacity:'+(live?1:.5)+'"':''):'<div class="'+cls+'">'+inner+'</div>'
 }
+let tableSession=null, tableRows=[], tableTimer, tableRev=-1;
+function standings(rows){
+ const sorted=[...rows].sort((a,b)=>b.score-a.score);
+ return sorted.map(p=>{
+ const place=1+sorted.findIndex(x=>x.score===p.score);
+ return '<div class="member'+(place===1?' first':'')+'"><b class="place">'+place+'</b>'+portrait(p.pic)+'<div class="name txt"><b>'+escapeText(p.name)+'</b></div><span class="score '+(p.score<0?'neg':'lime')+'">'+Number(p.score)+'</span></div>'
+ }).join('')
+}
+async function refreshTable(session){
+ if(session!==auth||!session)return;
+ try{
+ const v=await api('state',{role:'tv',rev:tableRev},{code:session.code,key:''});
+ if(session!==auth)return;
+ if(Array.isArray(v.players)){
+ tableRev=v.rev??-1;tableRows=v.players;
+ if($('points'))$('points').innerHTML=standings(tableRows);
+ }
+ if($('pointsNote'))$('pointsNote').textContent='';
+ }catch{
+ if(session===auth&&$('pointsNote'))$('pointsNote').textContent='Միավորները թարմացվում են…';
+ }finally{
+ if(session===auth)tableTimer=setTimeout(()=>refreshTable(session),document.hidden?6000:1700)
+ }
+}
 function player(){
+ if(tableSession!==auth){clearTimeout(tableTimer);tableSession=auth;tableRows=[];tableRev=-1;refreshTable(auth)}
  const light=state.light,done=state.phase==='end';
  const info=({wait:['Սպասիր',done?'Խաղն ավարտվեց։':'Սպասում ենք հարցին։'],open:['Պատասխանել','Գիտե՞ս պատասխանը։ Սեղմիր։'],mine:['Քո հերթն է','Դու առաջինն ես։ Պատասխանիր բարձրաձայն։'],busy:['Սպասիր','Մեկ ուրիշն է պատասխանում։'],out:['Սպասիր','Դու արդեն պատասխանել ես։']})[light];
- return '<div class="pad"><div class="center me">'+portrait(auth.pic)+'<span class="txt">'+escapeText(auth.name)+'</span></div>'+btn('buzz',ic(light==='mine'?'check':'bolt')+'<span>'+info[0]+'</span>','buzz '+light,'','id="buzzer" '+(light==='open'&&!offline?'':'disabled'))+'<div aria-live="polite" class="padstatus '+light+'"><b>'+info[1]+'</b><span class="small dim">Խաղի կոդ &nbsp; '+auth.code+'</span></div></div>'
+ return '<div class="pad">'+(state.phase==='question'?'<section aria-label="Միավորներ" class="standings"><p id="pointsNote" class="small"></p><div id="points" aria-live="polite">'+(standings(tableRows)||'Միավորները բեռնվում են…')+'</div></section>':'<div class="center me">'+portrait(auth.pic)+'<span class="txt">'+escapeText(auth.name)+'</span></div>')+btn('buzz',ic(light==='mine'?'check':'bolt')+'<span>'+info[0]+'</span>','buzz '+light,'','id="buzzer" '+(light==='open'&&!offline?'':'disabled'))+'<div aria-live="polite" class="padstatus '+light+'"><b>'+info[1]+'</b><span class="small dim">Խաղի կոդ &nbsp; '+auth.code+'</span></div></div>'
 }
 function summary(){
  const l=state.last;
